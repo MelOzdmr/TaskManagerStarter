@@ -22,12 +22,14 @@ class TaskViewModel : ViewModel() {
 
     /**
      * Q4 – Observe repository updates and publish them to the UI.
-     */
+     */    val repository= api.repositor()
     private fun observeTasks() {
         viewModelScope.launch {
             // TODO Q4-2: Collect repository.observeTasks().
             // For each emitted list, update _uiState.tasks and set isLoading = false.
             // The UI should receive every subsequent repository update.
+            repository.observeTasks(isloading=false)
+
             _uiState.update { current -> current.copy(isLoading = false) }
         }
     }
@@ -38,13 +40,18 @@ class TaskViewModel : ViewModel() {
     fun addTask(title: String) {
         // TODO Q3-3: Launch a coroutine in viewModelScope.
         // Call repository.addTask(title) inside that coroutine.
+        repository.addTask(title)
     }
 
     /**
      * Q3 – Update a task's completion status through the repository.
      */
+    val tasks= tasks.indexOfFirst{(it.id==tasksId) }
     fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
+
+    }
         // TODO Q3-4: Launch a coroutine in viewModelScope.
         // Call repository.updateTaskCompletion(taskId, isCompleted).
+        repository.updateTaskCompletion(taskId, isCompleted)
     }
 }
