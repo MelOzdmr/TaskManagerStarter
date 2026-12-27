@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import edu.yeditepe.acm431.taskmanager.data.Task
 import edu.yeditepe.acm431.taskmanager.ui.theme.TaskManagerTheme
 import edu.yeditepe.acm431.taskmanager.viewmodel.TaskUiState
@@ -97,10 +98,12 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+
                 }
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+
                 }
 
                 else -> {
